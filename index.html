@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مبادرة خيرها التطوعية | عالم من العطاء</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --main: #2e7d6f;
+            --main-light: #4caf94;
+            --dark: #1e3d39;
+            --soft: #f0f7f5;
+            --accent: #ffd700;
+        }
+
+        * {
+            box-sizing: border-box;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Cairo', sans-serif;
+            background: var(--soft);
+            color: #333;
+            overflow-x: hidden;
+            perspective: 1000px;
+        }
+
+        /* خلفية متحركة */
+        .bg-blobs {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            background: linear-gradient(135deg, #f4faf8 0%, #e0ece9 100%);
+        }
+
+        .blob {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: var(--main-light);
+            filter: blur(80px);
+            border-radius: 50%;
+            opacity: 0.15;
+            animation: move 20s infinite alternate;
+        }
+
+        @keyframes move {
+            from { transform: translate(-20%, -20%) rotate(0deg); }
+            to { transform: translate(50%, 50%) rotate(360deg); }
+        }
+
+        /* هيدر 3D */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, var(--dark), var(--main));
+            color: #fff;
+            text-align: center;
+            position: relative;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 50% 100%, 0 90%);
+            overflow: hidden;
+        }
+
+        .hero-content {
+            z-index: 2;
+            transform: translateZ(50px);
+        }
+
+        header h1 {
+            font-size: 4rem;
+            margin: 0;
+            text-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        header p {
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            opacity: 0.9;
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        /* بطاقات بتأثير ثلاثي الأبعاد */
+        section {
+            padding: 80px 10%;
+            position: relative;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+            transform-style: preserve-3d;
+            transform: translateZ(0);
+        }
+
+        .card:hover {
+            transform: translateY(-10px) rotateX(5deg) rotateY(-2deg);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.12);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            cursor: pointer;
+            border-bottom: 5px solid var(--main-light);
+            transform: translateZ(20px);
+        }
+
+        .service-card:hover {
+            background: var(--main);
+            color: white;
+            transform: scale(1.05) translateZ(50px);
+        }
+
+        /* الأزرار التفاعلية */
+        .btn-join {
+            background: var(--main);
+            color: white;
+            padding: 18px 50px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(46, 125, 111, 0.3);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn-join::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 0; height: 100%;
+            background: var(--dark);
+            transition: 0.4s;
+            z-index: -1;
+        }
+
+        .btn-join:hover::after {
+            width: 100%;
+        }
+
+        .btn-join:hover {
+            transform: scale(1.1) translateY(-5px);
+        }
+
+        /* صور تعريفية مصغرة (Avatar) */
+        .leader-box {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .avatar {
+            width: 60px;
+            height: 60px;
+            background: var(--main-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* حركات الظهور */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 0.8s all ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 50px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* للموبايل */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.5rem; }
+            section { padding: 40px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-blobs">
+        <div class="blob" style="top:10%; left:10%;"></div>
+        <div class="blob" style="bottom:10%; right:10%; background: var(--dark);"></div>
+    </div>
+
+    <header id="scene">
+        <div class="hero-content">
+            <h1>مبادرة خيرها التطوعية</h1>
+            <p>نزرع أثراً.. نحصد خيراً</p>
+            <div style="margin-top: 30px;">
+                <button class="btn-join" onclick="showAlert()">ابدأ رحلتك معنا</button>
+            </div>
+        </div>
+    </header>
+
+    <section>
+        <div class="card reveal">
+            <h2>✨ من نحن</h2>
+            <p style="font-size: 1.2rem;">
+                مبادرة شبابية مجتمعية غير ربحية، تأسست في عام 2025. نحن لا نقدم عملاً تطوعياً فحسب، بل نصنع تجربة تمكين متكاملة للشباب، لنحول الطاقات الكامنة إلى واقع ملموس يخدم الوطن.
+            </p>
+        </div>
+
+        <div class="grid">
+            <div class="card reveal">
+                <h2>كلمة رئيسة الفريق</h2>
+                <p>"خيرها وُلدت لتكون منارة لكل شاب يطمح للتغيير. نحن هنا لنصنع الأمل بأيدينا."</p>
+                <div class="leader-box">
+                    <div class="avatar">ف</div>
+                    <strong>فرح درويش</strong>
+                </div>
+            </div>
+
+            <div class="card reveal">
+                <h2>كلمة نائب الرئيس</h2>
+                <p>"العمل الجماعي هو سر نجاحنا، وفي خيرها نؤمن أن القوة تكمن في العطاء الصادق."</p>
+                <div class="leader-box">
+                    <div class="avatar">ض</div>
+                    <strong>ضياء درويش</strong>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="reveal" style="text-align:center; margin-top:60px;">ماذا نقدم؟</h2>
+        <div class="grid reveal">
+            <div class="service-card">
+                <h3>🌍 تنظيم المبادرات</h3>
+                <p>تخطيط وتنفيذ مشاريع تترك أثراً في المجتمع.</p>
+            </div>
+            <div class="service-card">
+                <h3>🎓 تمكين الشباب</h3>
+                <p>برامج تدريبية لتطوير المهارات القيادية والتقنية.</p>
+            </div>
+            <div class="service-card">
+                <h3>🤝 شراكات مجتمعية</h3>
+                <p>بناء جسور التعاون مع المؤسسات الوطنية.</p>
+            </div>
+            <div class="service-card">
+                <h3>💡 الابتكار الاجتماعي</h3>
+                <p>إيجاد حلول إبداعية للتحديات التي تواجه مجتمعنا.</p>
+            </div>
+        </div>
+
+        <div class="card reveal" style="margin-top:60px; background: linear-gradient(135deg, var(--main), var(--dark)); color: white;">
+            <h2>رؤيتنا المستقبلية 🔭</h2>
+            <p>نسعى لأن نكون النموذج الأول في الوطن العربي للعمل التطوعي المؤسسي الذي يجمع بين التكنولوجيا، الشباب، والاستدامة.</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2025 مبادرة خيرها التطوعية – جميع الحقوق محفوظة</p>
+        <div style="font-size: 0.9rem; opacity: 0.7;">صُنع بكل حب لدعم طاقات الشباب</div>
+    </footer>
+
+    <script>
+        // تأثير الظهور عند التمرير (Reveal on Scroll)
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+
+        window.addEventListener("scroll", reveal);
+
+        // تنبيه تفاعلي
+        function showAlert() {
+            const emojis = ['💚', '✨', '🌱', '🙌'];
+            const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)];
+            alert("مرحباً بك في عائلة خيرها! " + randomEmoji + "\n\nنحن حالياً في مرحلة التجهيز لإطلاق المنصة الكبرى. سيتم إرسال دعوات الانضمام قريباً جداً.");
+        }
+
+        // تأثير تحريك الـ Header مع الماوس (Parallax 3D)
+        const header = document.querySelector('header');
+        header.addEventListener('mousemove', (e) => {
+            let x = (window.innerWidth / 2 - e.pageX) / 25;
+            let y = (window.innerHeight / 2 - e.pageY) / 25;
+            header.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+        });
+
+        header.addEventListener('mouseleave', () => {
+            header.style.transform = `rotateY(0deg) rotateX(0deg)`;
+        });
+
+        // تشغيل الوظيفة مرة واحدة عند التحميل
+        reveal();
+    </script>
+</body>
+  </html>
